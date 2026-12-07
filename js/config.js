@@ -55,7 +55,7 @@
        Deja el proveedor elegido y completa SOLO su bloque.
        ------------------------------------------------------------ */
     storage: {
-      provider: 'local',
+      provider: 'supabase',
       key: 'servicom_agua_v2',
 
       firebase: {
@@ -71,8 +71,8 @@
       },
 
       supabase: {
-        url: '',
-        anonKey: '',
+        url: 'https://rzgrzjzkhzyhqsweiofa.supabase.co',
+        anonKey: 'sb_publishable_U7m7PzyddaHfsOWK2pbeaQ_4n88-Qx5',
         table: 'agua_servicom',
         id: 'agua_compartida'
       }
