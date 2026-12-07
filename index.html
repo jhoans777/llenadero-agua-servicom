@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="dark">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0B0D10">
+  <meta name="description" content="Despacho de Agua · Servicom Industriales S.A.S.">
+  <title>Despacho de Agua · Servicom Industriales S.A.S.</title>
+  <link rel="stylesheet" href="css/styles.css?v=2.7.0">
+  <script async src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
+  <script defer src="js/config.js?v=2.7.0"></script>
+  <script defer src="js/auth.js?v=2.7.0"></script>
+  <script defer src="js/meter.js?v=2.7.0"></script>
+  <script defer src="js/storage.js?v=2.7.0"></script>
+  <script defer src="js/reports.js?v=2.7.0"></script>
+  <script defer src="js/app.js?v=2.7.0"></script>
+</head>
+<body>
+
+  <!-- Pantalla de arranque / conexión -->
+  <div id="bootScreen" class="boot-screen">
+    <div class="boot-brand">
+      <img src="data:image/png;base64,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" alt="Servicom Industriales S.A.S.">
+    </div>
+    <div class="spinner" aria-hidden="true"></div>
+    <p id="bootMsg">Iniciando…</p>
+  </div>
+
+  <!-- Inicio de sesión obligatorio -->
+  <div id="loginView" class="login-view hidden">
+    <div class="login-shell">
+      <div class="login-brand">
+        <img src="data:image/png;base64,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" alt="Servicom Industriales S.A.S.">
+      </div>
+      <div class="login-card">
+        <h1>Despacho de Agua</h1>
+        <p class="muted">Acceso de operadores · Servicom Industriales S.A.S.</p>
+        <form id="loginForm" autocomplete="on" novalidate>
+          <label for="loginUser">Usuario o nombre visible</label>
+          <input id="loginUser" name="usuario" type="text" autocapitalize="none" autocomplete="username"
+                 placeholder="Ej. admin u operador1" spellcheck="false" required>
+          <div class="login-hint">Escribe el usuario asignado en Perfiles o el nombre visible del perfil.</div>
+          <label for="loginPass">Contraseña</label>
+          <input id="loginPass" name="password" type="password" autocomplete="current-password"
+                 placeholder="Contraseña" required>
+          <div id="loginError" class="alert a-b hidden" role="alert"></div>
+          <button type="submit" class="btn primary block">Ingresar</button>
+          <button type="button" class="btn ghost block mt6" id="forgotPassBtn">¿Olvidaste tu contraseña?</button>
+        </form>
+        <p class="login-foot">Todos los operadores comparten el mismo proyecto, placas y despachos del turno.<br><span id="appVersion"></span></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Aplicación principal -->
+  <div id="appView" class="app hidden">
+    <header class="app-header">
+      <div class="brandbar">
+        <img src="data:image/png;base64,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" alt="Servicom Industriales S.A.S.">
+        <div class="brand-copy">
+          <strong>Despacho de Agua</strong>
+          <span>Servicom Industriales S.A.S.</span>
+        </div>
+      </div>
+
+      <div class="stickybar">
+        <div class="sessionbar">
+          <div class="session-user">
+            <span class="dot" aria-hidden="true"></span>
+            <span>Operador: <b id="sessionName">—</b></span>
+            <span id="turnoLabel" class="turno-label"></span>
+          </div>
+          <div class="session-actions">
+            <button type="button" id="syncBtn" class="sync-pill" title="Estado de sincronización">
+              <span id="syncIcon" aria-hidden="true">☁</span>
+              <span id="syncText">Local</span>
+            </button>
+            <button type="button" id="settingsBtn" class="btn ghost xs" aria-label="Configuración" title="Configuración">⚙</button>
+            <button type="button" id="logoutBtn" class="btn ghost xs">Salir</button>
+          </div>
+        </div>
+
+        <div class="aud" aria-label="Resumen del medidor">
+          <div>Inicial:<input id="tIni" inputmode="numeric" aria-label="Lectura inicial del turno"></div>
+          <div>Última:<b id="aLast">—</b></div>
+          <div>Dif. reloj:<b id="aDif">0</b></div>
+          <div>Registrado m³:<b id="aReg">0</b></div>
+          <div id="aDescBox">Descuadre:<b id="aDesc">0</b></div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div id="cloudNotice" class="notice hidden" role="status">
+        <span id="cloudNoticeText"></span>
+        <span class="notice-actions">
+          <button type="button" id="cloudRetryBtn" class="btn ghost xs">Reintentar</button>
+          <button type="button" id="cloudDismissBtn" class="notice-close" aria-label="Ocultar aviso">×</button>
+        </span>
+      </div>
+
+      <!-- PESTAÑA 1 · NUEVO -->
+      <section id="s0" class="tab on" aria-label="Nuevo despacho">
+        <div id="editBan"></div>
+
+        <div class="card">
+          <div class="lb">PASO 1 · PLACA</div>
+          <div class="plate-row">
+            <span>Placa:</span>
+            <input id="placa" autocapitalize="characters" autocomplete="off" spellcheck="false"
+                   placeholder="ABC-123" aria-label="Placa del vehículo">
+          </div>
+          <div class="chips" id="sug"></div>
+          <div id="auth"></div>
+          <div id="rep"></div>
+          <button type="button" class="btn ghost sm mt8" data-open-plate>+ Registrar / Autorizar vehículo nuevo</button>
+        </div>
+
+        <div class="card step locked" id="st2">
+          <div class="lb">PASO 2 · LECTURAS DEL MEDIDOR (m³)</div>
+          <div class="grid3">
+            <div>
+              <label for="ini">Lectura inicial</label>
+              <input id="ini" inputmode="numeric" autocomplete="off">
+            </div>
+            <div>
+              <label for="fin">Lectura final</label>
+              <input id="fin" inputmode="numeric" autocomplete="off">
+            </div>
+            <div class="m3box" id="m3">— m³</div>
+          </div>
+          <div class="row mt8 align-end">
+            <div>
+              <label for="m3in">Poner m³ directo (se suma a la inicial)</label>
+              <input id="m3in" inputmode="numeric" placeholder="ej. 1 o 20" autocomplete="off">
+            </div>
+            <div id="rec"></div>
+          </div>
+          <div id="warn"></div>
+          <div id="var"></div>
+        </div>
+
+        <div class="card step locked" id="st3">
+          <div class="lb">PASO 3 · MODALIDAD, PAGO Y CLIENTE</div>
+          <div class="seg" role="group" aria-label="Modalidad de pago">
+            <button type="button" id="bCr">CRÉDITO ABIERTO (pendiente)</button>
+            <button type="button" id="bCo">CONTADO (pagado ahora)</button>
+          </div>
+          <div id="payBox" class="hidden">
+            <div class="seg mt8" role="group" aria-label="Medio de pago">
+              <button type="button" id="mEf">Efectivo</button>
+              <button type="button" id="mTr">Transferencia</button>
+            </div>
+          </div>
+          <div id="valRef"></div>
+          <label for="valor">Valor del despacho (opcional, COP)</label>
+          <input id="valor" inputmode="numeric" autocomplete="off">
+          <div class="row mt6" id="valBtns"></div>
+          <div class="big" id="tot"></div>
+          <label for="emp">Empresa / Conductor</label>
+          <input id="emp" placeholder="Particular" autocomplete="off">
+          <label for="vale">Vale / Observación (opcional)</label>
+          <input id="vale" placeholder="Vale o nota del viaje" autocomplete="off">
+          <button type="button" class="btn primary block mt10" id="btnSave">CONFIRMAR Y GUARDAR DESPACHO</button>
+        </div>
+      </section>
+
+      <!-- PESTAÑA 2 · HISTORIAL / CIERRE -->
+      <section id="s1" class="tab" aria-label="Historial y cierre">
+        <div class="card compact">
+          <div class="lb">TURNO ACTIVO</div>
+          <div id="turnoResumen" class="muted">—</div>
+        </div>
+
+        <div class="sg" id="sum"></div>
+
+        <div class="card">
+          <div class="lb">CIERRE DEL TURNO · METRAJE</div>
+          <div class="row">
+            <div>
+              <label for="cIni">Lectura inicial del turno</label>
+              <input id="cIni" inputmode="numeric" autocomplete="off">
+            </div>
+            <div>
+              <label for="tEnd">Lectura final REAL del turno</label>
+              <input id="tEnd" inputmode="numeric" autocomplete="off">
+            </div>
+          </div>
+          <div id="cierre"></div>
+          <div id="cierreExplica" class="explain"></div>
+        </div>
+
+        <div class="card">
+          <div class="lb">GASTOS DEL TURNO (se descuentan del efectivo)</div>
+          <label for="gDesc">Concepto</label>
+          <input id="gDesc" placeholder="Ej. almuerzo, combustible" autocomplete="off">
+          <label for="gVal">Valor (COP)</label>
+          <input id="gVal" inputmode="numeric" autocomplete="off">
+          <button type="button" class="btn primary block mt8" id="addGasto">+ Agregar gasto</button>
+          <div id="gList"></div>
+        </div>
+
+        <div class="card">
+          <div class="lb">CARTERA A CRÉDITO DEL TURNO</div>
+          <div id="cart"></div>
+        </div>
+
+        <div class="card">
+          <div class="lb">m³ POR EMPRESA / CLIENTE</div>
+          <div id="byE"></div>
+        </div>
+
+        <div class="card">
+          <div class="lb">REPORTES EN EXCEL</div>
+
+          <div class="seg" id="repModeSeg" role="tablist" aria-label="Tipo de reporte">
+            <button type="button" class="sel" data-rep-mode="dia" role="tab">Diario</button>
+            <button type="button" data-rep-mode="mes" role="tab">Mensual</button>
+            <button type="button" data-rep-mode="rango" role="tab">Por rango</button>
+          </div>
+
+          <div class="rep-panel" data-rep-panel="dia">
+            <label for="repDay">Día a exportar</label>
+            <div class="rep-actions">
+              <input id="repDay" type="date" aria-label="Día a exportar">
+              <button type="button" class="btn ok" id="repDayXlsx">Descargar Excel diario (.xlsx)</button>
+            </div>
+          </div>
+
+          <div class="rep-panel hidden" data-rep-panel="mes">
+            <label for="repMonth">Mes (YYYY-MM)</label>
+            <div class="rep-actions">
+              <input id="repMonth" type="month" aria-label="Mes a exportar">
+              <button type="button" class="btn ghost sm" id="repMonthNow">Este mes</button>
+            </div>
+            <button type="button" class="btn ok block mt8" id="repMonthXlsx">Descargar mensual (.xlsx)</button>
+          </div>
+
+          <div class="rep-panel hidden" data-rep-panel="rango">
+            <div class="rep-fields">
+              <div>
+                <label for="repDesde">Desde</label>
+                <input id="repDesde" type="date">
+              </div>
+              <div>
+                <label for="repHasta">Hasta</label>
+                <input id="repHasta" type="date">
+              </div>
+            </div>
+            <label for="repEmpresa">Empresa / Cliente (opcional)</label>
+            <select id="repEmpresa">
+              <option value="">Todas</option>
+            </select>
+            <button type="button" class="btn ok block mt8" id="repRangeXlsx">Descargar por rango (.xlsx)</button>
+          </div>
+
+          <div id="repPreview" class="rep-preview"></div>
+
+          <button type="button" class="btn wa block mt8" id="repWa">Copiar resumen del turno para WhatsApp</button>
+        </div>
+
+        <div class="card">
+          <div class="lb">HISTORIAL DE DESPACHOS</div>
+          <div class="row">
+            <div>
+              <label for="histScope">Mostrar</label>
+              <select id="histScope">
+                <option value="turno">Turno actual</option>
+                <option value="todo">Todo el historial</option>
+              </select>
+            </div>
+            <div>
+              <label for="histSearch">Buscar placa, empresa o vale</label>
+              <input id="histSearch" placeholder="ABC-123 · empresa · vale" autocomplete="off">
+            </div>
+          </div>
+          <div class="chips mt8">
+            <button type="button" class="hist-filter sel" data-filter="all">Todos</button>
+            <button type="button" class="hist-filter" data-filter="Crédito">Solo crédito</button>
+            <button type="button" class="hist-filter" data-filter="Contado">Solo contado</button>
+          </div>
+          <div id="hist"></div>
+        </div>
+
+        <div class="card">
+          <div class="lb">CIERRES ARCHIVADOS</div>
+          <div id="cierresList"></div>
+        </div>
+
+        <div class="card">
+          <div class="lb">RESPALDO Y RESTAURACIÓN</div>
+          <button type="button" class="btn ghost block" id="backupBtn">Descargar respaldo de datos (.json)</button>
+          <label for="restoreMode" class="mt8">Al restaurar un respaldo</label>
+          <select id="restoreMode">
+            <option value="merge">Fusionar con los datos actuales (recomendado)</option>
+            <option value="replace">Reemplazar todos los datos actuales</option>
+          </select>
+          <label for="backupFile" class="mt8">Cargar / Restaurar respaldo (.json)</label>
+          <input id="backupFile" type="file" accept=".json,application/json">
+          <div id="backupStatus" class="muted mt6"></div>
+        </div>
+
+        <div class="card danger-card">
+          <div class="lb">CAMBIO DE TURNO</div>
+          <p class="muted">Archiva el cierre actual y comienza un turno nuevo. El historial de días anteriores se conserva.</p>
+          <button type="button" class="btn danger block" id="newShiftBtn">Cerrar turno e iniciar el siguiente</button>
+        </div>
+      </section>
+
+      <!-- PESTAÑA 3 · PLACAS -->
+      <section id="s2" class="tab" aria-label="Placas autorizadas">
+        <div class="card compact row-between">
+          <div>
+            <div class="lb">CATÁLOGO DE PLACAS</div>
+            <div class="muted">Vehículos autorizados y su modalidad de pago.</div>
+          </div>
+          <button type="button" class="btn primary sm" data-open-plate>+ Agregar placa</button>
+        </div>
+        <div id="platesList" class="plate-grid"></div>
+      </section>
+
+      <!-- PESTAÑA 4 · PERFILES (SOLO ADMINISTRADOR) -->
+      <section id="s3" class="tab hidden" aria-label="Perfiles de trabajo">
+        <div class="card">
+          <div class="lb">PERFILES DE TRABAJO · SOLO ADMINISTRADOR</div>
+          <p class="muted">Crea las cuentas con las que trabajan los operadores. Las contraseñas se guardan cifradas y no se pueden leer desde esta pantalla.</p>
+          <div class="row mt8">
+            <div>
+              <label for="pfUser">Usuario</label>
+              <input id="pfUser" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Ej. operador1">
+            </div>
+            <div>
+              <label for="pfName">Nombre visible</label>
+              <input id="pfName" autocomplete="off" placeholder="Ej. Carlos">
+            </div>
+          </div>
+          <label for="pfPhone">Número de celular (obligatorio para SMS)</label>
+          <input id="pfPhone" type="tel" inputmode="tel" autocomplete="tel"
+                 placeholder="3001234567 o +573001234567">
+          <label for="pfPass" id="pfPassLabel">Contraseña</label>
+          <input id="pfPass" type="password" autocomplete="new-password" placeholder="Mínimo 6 caracteres">
+          <div id="pfPassHint" class="muted mt6 hidden">Deja la contraseña vacía para conservar la actual.</div>
+          <label for="pfRole">Rol</label>
+          <select id="pfRole">
+            <option value="Operador">Operador</option>
+            <option value="Administrador">Administrador</option>
+          </select>
+          <div id="pfMsg" class="alert a-b hidden" role="alert"></div>
+          <button type="button" class="btn primary block mt10" id="pfSave">GUARDAR PERFIL</button>
+          <button type="button" class="btn ghost block mt6 hidden" id="pfCancel">Cancelar edición</button>
+        </div>
+
+        <div class="card">
+          <div class="lb">PERFILES EXISTENTES</div>
+          <div id="profilesList"></div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="tabbar" aria-label="Navegación principal">
+      <button type="button" id="n0" class="on" data-tab="0" aria-label="Nuevo despacho">
+        <span class="nav-ico" aria-hidden="true">＋</span><span>Nuevo</span>
+      </button>
+      <button type="button" id="n1" data-tab="1" aria-label="Historial y cierre">
+        <span class="nav-ico" aria-hidden="true">◷</span><span>Historial / Cierre</span>
+      </button>
+      <button type="button" id="n2" data-tab="2" aria-label="Placas">
+        <span class="nav-ico" aria-hidden="true">▣</span><span>Placas</span>
+      </button>
+      <button type="button" id="n3" class="hidden" data-tab="3" aria-label="Perfiles de trabajo">
+        <span class="nav-ico" aria-hidden="true">⚙</span><span>Perfiles</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Modal de vehículo -->
+  <div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-x" id="modalCloseBtn" aria-label="Cerrar">×</button>
+      <h3 id="mTitle">Vehículo</h3>
+      <label for="fP">Placa</label>
+      <input id="fP" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="ABC-123">
+      <label for="fE">Empresa / Cliente</label>
+      <input id="fE" autocomplete="off">
+      <label for="fC">Color / Ref.</label>
+      <input id="fC" autocomplete="off">
+      <label for="fV">Volumen habitual (m³)</label>
+      <input id="fV" inputmode="numeric" autocomplete="off">
+      <label for="fM">Tipo de autorización</label>
+      <select id="fM">
+        <option value="credito">Crédito abierto (pendiente) o contado</option>
+        <option value="contado">Solo contado</option>
+      </select>
+      <label for="fF">Valor sugerido (COP, opcional)</label>
+      <input id="fF" inputmode="numeric" autocomplete="off">
+      <button type="button" class="btn primary block mt10" id="plateSaveBtn">GUARDAR</button>
+      <button type="button" class="btn ghost block mt6" id="plateCancelBtn">Cancelar</button>
+    </div>
+  </div>
+
+  <!-- Modal de cambio de contraseña -->
+  <div id="passModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-x" id="passCloseBtn" aria-label="Cerrar">×</button>
+      <h3 id="pmTitle">Cambiar contraseña</h3>
+      <p id="pmWho" class="muted"></p>
+      <label for="pmCurrent" id="pmCurrentLabel">Contraseña actual</label>
+      <input id="pmCurrent" type="password" autocomplete="current-password">
+      <label for="pmNew">Contraseña nueva</label>
+      <input id="pmNew" type="password" autocomplete="new-password" placeholder="Mínimo 6 caracteres">
+      <label for="pmConfirm">Confirmar contraseña nueva</label>
+      <input id="pmConfirm" type="password" autocomplete="new-password">
+      <div class="otp-box">
+        <div class="lb2">VERIFICACIÓN POR SMS</div>
+        <p id="pmPhone" class="muted"></p>
+        <button type="button" class="btn ghost sm block" id="pmSendCode">Enviar código SMS</button>
+        <label for="pmCode">Código recibido</label>
+        <input id="pmCode" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="6 dígitos">
+        <button type="button" class="btn ghost sm block mt6" id="pmVerify">Verificar código</button>
+        <div id="pmOtpMsg" class="alert a-w hidden" role="status"></div>
+      </div>
+      <div id="pmMsg" class="alert a-b hidden" role="alert"></div>
+      <button type="button" class="btn primary block mt10" id="pmSave" disabled>GUARDAR CONTRASEÑA</button>
+      <button type="button" class="btn ghost block mt6" id="pmCancel">Cancelar</button>
+    </div>
+  </div>
+
+  <!-- Modal de configuración ⚙ -->
+  <div id="settingsModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal-card settings-card">
+      <button type="button" class="modal-x" id="settingsCloseBtn" aria-label="Cerrar">×</button>
+      <h3 id="settingsTitle">⚙ Configuración</h3>
+      <p id="setAccount" class="muted"></p>
+
+      <div class="settings-section">
+        <div class="lb2">CUENTA Y SEGURIDAD</div>
+        <button type="button" class="btn ghost block" id="setChangePass">Cambiar mi contraseña</button>
+        <button type="button" class="btn ghost block mt6 hidden" id="setManageProfiles">Gestionar perfiles de trabajo</button>
+      </div>
+
+      <div class="settings-section">
+        <div class="lb2">TARIFAS VIGENTES (COP / m³)</div>
+        <div class="settings-grid">
+          <div>
+            <label for="setUmbral">Umbral en m³</label>
+            <input id="setUmbral" inputmode="numeric" autocomplete="off">
+          </div>
+          <div>
+            <label for="setTarifaMenor">Tarifa &lt; umbral</label>
+            <input id="setTarifaMenor" inputmode="numeric" autocomplete="off">
+          </div>
+          <div>
+            <label for="setTarifaMayor">Tarifa &gt;= umbral</label>
+            <input id="setTarifaMayor" inputmode="numeric" autocomplete="off">
+          </div>
+        </div>
+        <p id="setTarifasNote" class="muted"></p>
+        <button type="button" class="btn primary block mt8" id="setTarifasSave">GUARDAR TARIFAS</button>
+        <div id="setTarifasMsg" class="alert a-b hidden" role="alert"></div>
+      </div>
+
+      <div class="settings-section">
+        <div class="lb2">PREFERENCIAS DEL TURNO</div>
+        <label for="setDefaultMedio">Medio de pago predeterminado en contado</label>
+        <select id="setDefaultMedio">
+          <option value="recordar">Recordar último usado</option>
+          <option value="Efectivo">Efectivo</option>
+          <option value="Transferencia">Transferencia</option>
+        </select>
+        <label class="switch-row" for="setHighContrast">
+          <span>Modo alto contraste (exterior / sol)</span>
+          <input id="setHighContrast" type="checkbox">
+          <span class="switch-ui" aria-hidden="true"></span>
+        </label>
+        <div id="setPrefsMsg" class="alert a-ok hidden" role="status"></div>
+      </div>
+
+      <div class="settings-section">
+        <div class="lb2">ESTADO DE NUBE Y RESPALDO</div>
+        <p>Proveedor activo: <b id="setCloudProvider">Local</b></p>
+        <p id="setCloudInfo" class="muted"></p>
+        <button type="button" class="btn ghost block" id="setSyncNow">Sincronizar ahora</button>
+        <button type="button" class="btn ghost block mt6" id="setBackup">Descargar respaldo (.json)</button>
+      </div>
+
+      <button type="button" class="btn primary block mt10" id="settingsDone">Listo</button>
+    </div>
+  </div>
+
+  <!-- Modal de recuperación de contraseña (login) -->
+  <div id="recoverModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="rcTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-x" id="rcCloseBtn" aria-label="Cerrar">×</button>
+      <h3 id="rcTitle">Recuperar contraseña</h3>
+      <p class="muted">Verifica el celular registrado en tu perfil con un código SMS.</p>
+      <label for="rcUser">Usuario o nombre visible</label>
+      <input id="rcUser" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Ej. admin u operador1">
+      <p id="rcPhone" class="muted"></p>
+      <button type="button" class="btn ghost block" id="rcSendCode">Enviar código SMS</button>
+      <label for="rcCode">Código recibido</label>
+      <input id="rcCode" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="6 dígitos">
+      <button type="button" class="btn ghost block mt6" id="rcVerify">Verificar código</button>
+      <div id="rcOtpMsg" class="alert a-w hidden" role="status"></div>
+      <label for="rcNew">Contraseña nueva</label>
+      <input id="rcNew" type="password" autocomplete="new-password" placeholder="Mínimo 6 caracteres" disabled>
+      <label for="rcConfirm">Confirmar contraseña nueva</label>
+      <input id="rcConfirm" type="password" autocomplete="new-password" disabled>
+      <div id="rcMsg" class="alert a-b hidden" role="alert"></div>
+      <button type="button" class="btn primary block mt10" id="rcSave" disabled>GUARDAR CONTRASEÑA</button>
+      <button type="button" class="btn ghost block mt6" id="rcCancel">Cancelar</button>
+    </div>
+  </div>
+
+  <!-- Diálogo de confirmación / aviso -->
+  <div id="dlg" class="dialog" role="dialog" aria-modal="true" aria-labelledby="dMsg">
+    <div class="dialog-card">
+      <p id="dMsg"></p>
+      <div class="row">
+        <button type="button" class="btn ghost" id="dNo">Cancelar</button>
+        <button type="button" class="btn primary" id="dYes">Aceptar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <p style="padding:24px;text-align:center">Esta aplicación necesita JavaScript activado.</p>
+  </noscript>
+</body>
+</html>
+
